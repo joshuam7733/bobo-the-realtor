@@ -73,7 +73,7 @@ export default function AboutPage() {
                 </Pending>
               </>
             )}
-            <div className="mt-10 flex flex-col gap-3 xs:flex-row">
+            <div className="mt-10 flex flex-col gap-3 xs:flex-row xs:flex-wrap">
               <Link href={consultationHref} className="btn">
                 Book a consultation <Icon name="arrow-right" size={16} />
               </Link>
@@ -133,7 +133,7 @@ export default function AboutPage() {
             <h2 id="about-cta-title" className="t-h2 max-w-[18ch]">
               Thinking about a move, a sale or an investment?
             </h2>
-            <div className="flex flex-col gap-3 xs:flex-row">
+            <div className="flex flex-col gap-3 xs:flex-row xs:flex-wrap">
               <Link href={consultationHref} className="btn">
                 Book a consultation
               </Link>

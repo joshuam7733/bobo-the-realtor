@@ -172,7 +172,7 @@ export function ConsultationCta() {
                 {title}
               </h2>
               <p className="t-lead mt-6 max-w-md">{body}</p>
-              <div className="mt-10 flex flex-col gap-3 xs:flex-row">
+              <div className="mt-10 flex flex-col gap-3 xs:flex-row xs:flex-wrap">
                 <Link href={consultationHref} className="btn btn-bronze">
                   Book a consultation
                   <Icon name="arrow-right" size={16} />

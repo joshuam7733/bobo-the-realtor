@@ -38,7 +38,7 @@ export function StaticHero({ content }: { content: HeroContent }) {
           </div>
           <div className="rise rise-2 lg:col-span-4 lg:pb-3">
             <p className="max-w-md text-[1.0625rem] leading-relaxed text-ivory/80 md:text-[1.125rem]">{description}</p>
-            <div className="mt-8 flex flex-col gap-3 xs:flex-row">
+            <div className="mt-8 flex flex-col gap-3 xs:flex-row xs:flex-wrap">
               <Link href={primaryCta.href} className="btn btn-light">
                 {primaryCta.label}
                 <Icon name="arrow-right" size={16} />
