@@ -1,0 +1,54 @@
+# Portfolio concept deployment: static export to GitHub Pages
+# https://joshuam7733.github.io/bobo-the-realtor/
+#
+# For the client's real launch, deploy the full app (with the /api/enquiries
+# route) to Vercel or another Node host instead. See README.md.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      GITHUB_PAGES: '1'
+      NEXT_PUBLIC_SITE_URL: https://joshuam7733.github.io/bobo-the-realtor
+      # Concept site: keep it out of search engines.
+      NEXT_PUBLIC_NOINDEX: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # Static hosting cannot run API routes; forms fall back to an honest "not connected" state.
+      - name: Remove server-only API route
+        run: rm -rf src/app/api
+      - run: npx next build
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

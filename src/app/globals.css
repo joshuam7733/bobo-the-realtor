@@ -1,0 +1,395 @@
+@import 'tailwindcss';
+
+/* =================================================================
+   BOBO THE REALTOR: DESIGN TOKENS
+   One typeface (Manrope), five colours, three radii.
+   Bronze is an accent only; bronze-deep is the accessible text tone.
+   ================================================================= */
+
+@theme {
+  --color-ivory: #f7f5f0;
+  --color-ivory-deep: #efebe3;
+  --color-charcoal: #202321;
+  --color-charcoal-soft: #2c302d;
+  --color-stone: #d9d5cc;
+  --color-line: #e3dfd6;
+  --color-bronze: #a68b64;
+  --color-bronze-deep: #7a6446;
+  --color-muted: #5a5e5a;
+  --color-white: #ffffff;
+  --color-danger: #9a3b2e;
+
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-card: 16px;
+  --radius-lg: 24px;
+
+  --ease-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --breakpoint-xs: 30rem;
+}
+
+:root {
+  --header-h: 72px;
+  --gutter: 20px;
+  color-scheme: light;
+}
+
+/* =================================================================
+   DARK THEME
+   Light is the default. Dark is opt-in via the header toggle, which sets
+   <html data-theme="dark"> (remembered per visitor).
+   The palette inverts: "ivory" becomes the deep page tone and "charcoal"
+   the text tone, so every component adapts without new class names.
+   Sections marked .on-dark (hero, footer, CTA bands, lightbox) keep the
+   original palette, because they already sit on charcoal or photography.
+   ================================================================= */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --color-ivory: #121413;
+  --color-ivory-deep: #191c1a;
+  --color-white: #1a1d1b;
+  --color-charcoal: #ece8e0;
+  --color-charcoal-soft: #d9d5cc;
+  --color-stone: #3a3f3b;
+  --color-line: #2a2e2b;
+  --color-muted: #a4a79f;
+  --color-bronze-deep: #c4a97f;
+  --color-danger: #e38b7a;
+}
+:root[data-theme='dark'] .on-dark {
+  --color-ivory: #f7f5f0;
+  --color-ivory-deep: #efebe3;
+  --color-white: #ffffff;
+  --color-charcoal: #1c1f1d;
+  --color-charcoal-soft: #2c302d;
+  --color-stone: #d9d5cc;
+  --color-line: #e3dfd6;
+  --color-muted: #5a5e5a;
+  --color-bronze-deep: #7a6446;
+}
+:root[data-theme='dark'] select.field-input {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='m1 1.5 5 5 5-5' stroke='%23ece8e0' stroke-width='1.4'/%3E%3C/svg%3E");
+}
+:root[data-theme='dark'] .field-input:hover { border-color: #4a504b; }
+:root[data-theme='dark'] img { filter: brightness(0.94); }
+@media (min-width: 768px) {
+  :root { --gutter: 40px; --header-h: 84px; }
+}
+@media (min-width: 1280px) {
+  :root { --gutter: 64px; }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-padding-top: calc(var(--header-h) + 16px);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+  body {
+    background: var(--color-ivory);
+    color: var(--color-charcoal);
+    transition: background-color 0.4s ease, color 0.4s ease;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    letter-spacing: -0.005em;
+    overflow-x: clip;
+  }
+  ::selection { background: var(--color-charcoal); color: var(--color-ivory); }
+
+  :focus-visible {
+    outline: 2px solid var(--color-bronze-deep);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  .on-dark :focus-visible,
+  :is(.bg-charcoal) :focus-visible { outline-color: var(--color-bronze); }
+
+  h1, h2, h3, h4 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+}
+
+/* =================================================================
+   COMPONENT CLASSES
+   ================================================================= */
+@layer components {
+  .container-page {
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  .section { padding-block: clamp(4.5rem, 10vw, 9rem); }
+  .section-tight { padding-block: clamp(3.5rem, 7vw, 6rem); }
+
+  /* ---- Type ---- */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-bronze-deep);
+  }
+  .eyebrow::before {
+    content: '';
+    width: 1.75rem;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.6;
+  }
+  .eyebrow-plain::before { display: none; }
+  .on-dark .eyebrow { color: var(--color-bronze); }
+
+  .t-display {
+    font-size: clamp(2.75rem, 7.4vw, 6.25rem);
+    line-height: 0.98;
+    font-weight: 500;
+    letter-spacing: -0.045em;
+  }
+  .t-h1 {
+    font-size: clamp(2.375rem, 5.2vw, 4.5rem);
+    line-height: 1.02;
+    font-weight: 500;
+    letter-spacing: -0.04em;
+  }
+  .t-h2 {
+    font-size: clamp(1.875rem, 3.6vw, 3.125rem);
+    line-height: 1.06;
+    font-weight: 500;
+    letter-spacing: -0.035em;
+  }
+  .t-h3 {
+    font-size: clamp(1.25rem, 1.7vw, 1.5rem);
+    line-height: 1.2;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+  .t-lead {
+    font-size: clamp(1.0625rem, 1.35vw, 1.25rem);
+    line-height: 1.6;
+    color: var(--color-muted);
+    font-weight: 400;
+  }
+  .on-dark .t-lead { color: rgb(247 245 240 / 0.74); }
+  .t-body { color: var(--color-muted); }
+  .t-meta {
+    font-size: 0.8125rem;
+    letter-spacing: 0.01em;
+    color: var(--color-muted);
+  }
+
+  /* ---- Buttons ---- */
+  .btn {
+    --btn-bg: var(--color-charcoal);
+    --btn-fg: var(--color-ivory);
+    --btn-border: var(--color-charcoal);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    min-height: 3.25rem;
+    padding: 0 1.5rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--btn-border);
+    background: var(--btn-bg);
+    color: var(--btn-fg);
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    transition:
+      background-color 0.35s var(--ease-soft),
+      color 0.35s var(--ease-soft),
+      border-color 0.35s var(--ease-soft),
+      transform 0.35s var(--ease-soft);
+    cursor: pointer;
+    user-select: none;
+  }
+  .btn:hover { --btn-bg: var(--color-charcoal-soft); }
+  .btn:active { transform: translateY(1px); }
+  .btn[disabled], .btn[aria-disabled='true'] { opacity: 0.55; cursor: not-allowed; }
+
+  .btn-outline {
+    --btn-bg: transparent;
+    --btn-fg: var(--color-charcoal);
+    --btn-border: color-mix(in srgb, var(--color-charcoal) 24%, transparent);
+  }
+  .btn-outline:hover { --btn-bg: var(--color-charcoal); --btn-fg: var(--color-ivory); --btn-border: var(--color-charcoal); }
+
+  .btn-light {
+    --btn-bg: var(--color-ivory);
+    --btn-fg: var(--color-charcoal);
+    --btn-border: var(--color-ivory);
+  }
+  .btn-light:hover { --btn-bg: var(--color-white); --btn-border: var(--color-white); }
+
+  .btn-ghost-light {
+    --btn-bg: transparent;
+    --btn-fg: var(--color-ivory);
+    --btn-border: rgb(247 245 240 / 0.45);
+  }
+  .btn-ghost-light:hover { --btn-bg: var(--color-ivory); --btn-fg: var(--color-charcoal); --btn-border: var(--color-ivory); }
+
+  .btn-bronze {
+    --btn-bg: var(--color-bronze);
+    --btn-fg: var(--color-charcoal);
+    --btn-border: var(--color-bronze);
+  }
+  .btn-bronze:hover { --btn-bg: #b49a74; --btn-border: #b49a74; }
+
+  .btn-sm { min-height: 2.625rem; padding: 0 1.125rem; font-size: 0.8125rem; }
+  .btn-block { width: 100%; }
+
+  /* Text link with underline draw */
+  .link-arrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    padding-block: 0.25rem;
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.45s var(--ease-soft), color 0.3s;
+  }
+  .link-arrow:hover { background-size: 100% 1px; }
+  .link-arrow svg { transition: transform 0.45s var(--ease-soft); }
+  .link-arrow:hover svg { transform: translateX(3px); }
+
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 100% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.4s var(--ease-soft), color 0.3s;
+  }
+  .link-underline:hover { background-size: 0% 1px; background-position: 100% 100%; }
+
+  /* ---- Surfaces ---- */
+  .card-surface {
+    background: var(--color-white);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+  }
+  .hairline { border-color: var(--color-line); }
+
+  /* ---- Media ---- */
+  .media {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-card);
+    background: var(--color-stone);
+    isolation: isolate;
+  }
+  .media img { transition: transform 1.2s var(--ease-soft); }
+  .group:hover .media-zoom img { transform: scale(1.035); }
+
+  /* ---- Forms ---- */
+  .field-label {
+    display: block;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    margin-bottom: 0.5rem;
+  }
+  .field-input {
+    width: 100%;
+    min-height: 3.25rem;
+    padding: 0.875rem 1rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-stone);
+    background: var(--color-white);
+    color: var(--color-charcoal);
+    font-size: 1rem; /* 16px avoids iOS zoom on focus */
+    line-height: 1.4;
+    transition: border-color 0.25s, box-shadow 0.25s;
+    appearance: none;
+  }
+  .field-input::placeholder { color: #8b8e8a; }
+  .field-input:hover { border-color: color-mix(in srgb, var(--color-charcoal) 25%, var(--color-stone)); }
+  .field-input:focus { outline: none; border-color: var(--color-charcoal); box-shadow: 0 0 0 3px rgb(166 139 100 / 0.25); }
+  .field-input[aria-invalid='true'] { border-color: var(--color-danger); }
+  textarea.field-input { min-height: 8.5rem; resize: vertical; }
+  select.field-input {
+    padding-right: 2.75rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='m1 1.5 5 5 5-5' stroke='%23202321' stroke-width='1.4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+  }
+  .field-hint { margin-top: 0.4rem; font-size: 0.8125rem; color: var(--color-muted); }
+  .field-error { margin-top: 0.4rem; font-size: 0.8125rem; color: var(--color-danger); font-weight: 500; }
+
+  /* Dev-only pending note (rendered only when NODE_ENV !== 'production') */
+  .pending-note {
+    border: 1px dashed var(--color-bronze);
+    border-radius: var(--radius-sm);
+    background: rgb(166 139 100 / 0.07);
+    color: var(--color-bronze-deep);
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    padding: 0.75rem 1rem;
+  }
+}
+
+/* =================================================================
+   MOTION
+   Scroll-reveal is pure CSS (no JS). Browsers without scroll-driven
+   animations, and visitors who prefer reduced motion, see content
+   immediately.
+   ================================================================= */
+@keyframes reveal-up {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes hero-settle {
+  from { transform: scale(1.06); }
+  to { transform: scale(1); }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 38%;
+    }
+  }
+  .hero-media img { animation: hero-settle 2.4s var(--ease-soft) both; }
+  .rise { animation: rise 1s var(--ease-soft) both; }
+  .rise-1 { animation-delay: 0.15s; }
+  .rise-2 { animation-delay: 0.3s; }
+  .rise-3 { animation-delay: 0.45s; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
