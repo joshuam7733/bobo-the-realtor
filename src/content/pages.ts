@@ -12,6 +12,7 @@ export const home = {
   hero: {
     eyebrow: 'Kampala · Residential property',
     headline: 'Homes of quiet distinction.',
+    intro: 'Every home begins with a key.',
     description:
       'A considered approach to buying, selling and investing in residential property across Kampala.',
     image: photos.heroDusk,

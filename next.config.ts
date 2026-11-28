@@ -17,6 +17,7 @@ const nextConfig: NextConfig = {
   basePath,
   env: {
     NEXT_PUBLIC_STATIC_EXPORT: isPages ? '1' : '',
+    NEXT_PUBLIC_BASE_PATH: basePath,
   },
   images: {
     formats: ['image/avif', 'image/webp'],

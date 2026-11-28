@@ -27,7 +27,13 @@ export function SiteHeader() {
   useEffect(() => {
     // Over a full-bleed hero, stay transparent (full wordmark) until the hero has mostly scrolled away.
     // Elsewhere, switch after a short scroll.
-    const threshold = () => (hasOverlay ? window.innerHeight * 0.72 - 84 : 80);
+    // Works for any hero height (the scroll hero is several viewports tall).
+    const threshold = () => {
+      if (!hasOverlay) return 80;
+      const hero = document.querySelector<HTMLElement>('[data-hero]');
+      const h = hero?.offsetHeight ?? window.innerHeight;
+      return h - window.innerHeight * 0.28 - 84;
+    };
     const onScroll = () => setScrolled(window.scrollY > threshold());
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -117,7 +123,9 @@ export function SiteHeader() {
           </nav>
 
           <div className="flex items-center gap-2 sm:gap-3">
-            <ThemeToggle className="hidden lg:inline-flex" />
+            <span className="hidden lg:contents">
+              <ThemeToggle />
+            </span>
             <Link
               href={consultationHref}
               className={`btn btn-sm hidden sm:inline-flex ${overlay ? 'btn-light' : ''}`}

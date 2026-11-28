@@ -9,7 +9,7 @@ export const THEME_STORAGE_KEY = 'bobo-theme';
  * Runs before first paint (inlined in <head>) so a returning visitor who chose
  * dark never sees a flash of the light theme. Light is the default.
  */
-export const themeInitScript = `(function(){try{if(localStorage.getItem('${THEME_STORAGE_KEY}')==='dark'){document.documentElement.dataset.theme='dark'}}catch(e){}})();`;
+export const themeInitScript = `(function(){document.documentElement.classList.add('js');try{if(localStorage.getItem('${THEME_STORAGE_KEY}')==='dark'){document.documentElement.dataset.theme='dark'}}catch(e){}})();`;
 
 type Theme = 'light' | 'dark';
 

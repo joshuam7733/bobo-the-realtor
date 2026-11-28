@@ -385,6 +385,24 @@
   .rise-3 { animation-delay: 0.45s; }
 }
 
+/* Scroll-driven hero: the section is tall; its inner viewport is sticky. */
+.scroll-hero { height: 400svh; }
+@media (max-aspect-ratio: 9/10) { .scroll-hero { height: 340svh; } }
+/* With JS, the final copy waits for the film (set inline by ScrollHero). */
+.js .scroll-hero [data-final],
+.js .scroll-hero [data-scrim] { opacity: 0; }
+@keyframes scroll-cue { from { transform: translateY(-100%); } to { transform: translateY(250%); } }
+.scroll-cue { animation: scroll-cue 1.8s var(--ease-in-out-soft) infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-hero { height: 100svh !important; }
+  .scroll-hero canvas,
+  .scroll-hero [data-intro],
+  .scroll-hero [data-cue] { display: none !important; }
+  .js .scroll-hero [data-final],
+  .js .scroll-hero [data-scrim] { opacity: 1 !important; transform: none !important; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
