@@ -1,0 +1,4 @@
+:HL["/bobo-the-realtor/_next/static/chunks/0soczv73jv9og.css","style"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"/_not-found","h":64,"c":"$Q2"}]]
+0:{"b":"ogLKQW5jETo7P-KD5Kvbf","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
